@@ -15,13 +15,16 @@
 ```
 
 ## Comandos
-| Acción | web/ | api/ |
-|---|---|---|
-| Instalar dependencias | `cd web && npm install` | `cd api && npm install` |
-| Desarrollo | `npm run dev` | `npm run dev` |
-| Tests | `npm test` | `npm test` |
-| Lint | `npm run lint` | `npm run lint` |
-| Build | `npm run build` | `npm run build` |
+Se ejecutan dentro de `web/` o `api/`, cuando la carpeta tenga su `package.json`.
+
+| Acción | Comando |
+|---|---|
+| Usar la versión de Node | `nvm use` |
+| Instalar dependencias | `npm install` |
+| Tests | `npm test` |
+| Chequeo de tipos | `npm run typecheck` |
+
+Los comandos de desarrollo, lint y build todavía no están definidos; se agregan acá cuando existan.
 
 ## Convenciones
 - TypeScript estricto (`"strict": true`): no usar `any`; usar tipos explícitos o `unknown`.

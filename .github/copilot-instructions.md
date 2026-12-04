@@ -10,3 +10,9 @@ Seguí las reglas de [`AGENTS.md`](../AGENTS.md) en la raíz del repo; este arch
 - Commits en formato Conventional Commits.
 - No agregues dependencias nuevas sin avisar.
 - No leas ni modifiques archivos `.env`.
+
+## Comandos (dentro de `web/` o `api/`)
+- `nvm use` (Node.js 22), `npm install`
+- Tests: `npm test`
+- Chequeo de tipos: `npm run typecheck`
+- Desarrollo, lint y build: todavía no definidos.
