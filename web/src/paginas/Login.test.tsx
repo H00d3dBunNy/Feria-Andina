@@ -57,3 +57,10 @@ describe("Login", () => {
     await waitFor(() => expect(screen.getByRole("button", { name: "Entrar" })).toBeEnabled());
   });
 });
+
+describe("Login: privacidad", () => {
+  it("no muestra cuentas ni contraseñas de demostración", () => {
+    pantalla();
+    expect(screen.queryByText(/demo1234|@feria\.test|Cuentas de demostración/)).not.toBeInTheDocument();
+  });
+});
