@@ -1,45 +1,43 @@
 # Feria Andina · instrucciones para agentes de IA
 
 ## Stack
-- Front: React + TypeScript + Redux Toolkit (`/web`)
+- Front: React + TypeScript + Redux Toolkit + Vite (`/web`)
 - Back: Node + Express + PostgreSQL (`/api`)
 - Node.js 22 (ver `web/.nvmrc`; usar `nvm use`), npm.
 
 ## Estructura
 ```
-/
-├── web/      # Frontend: React + TypeScript + Redux Toolkit
-├── api/      # Backend: Node + Express + PostgreSQL
-├── AGENTS.md
-└── .github/copilot-instructions.md
+api/src/  rutas → controladores en rutas/ → servicios/ (reglas) → repositorios/ (SQL) · validaciones/ · middlewares/ · db/
+web/src/  paginas/ · componentes/ · store/ (slices de Redux Toolkit) · api/ (cliente) · carrito/ (calcularTotal)
+docs/     openapi.yaml (contrato), api-pedidos.md (diseño), plan, bitácora, impacto, cheatsheet
 ```
 
-## Comandos
-Se ejecutan dentro de `web/` o `api/`, cuando la carpeta tenga su `package.json`.
-
+## Comandos (dentro de `web/` o `api/`)
 | Acción | Comando |
 |---|---|
-| Usar la versión de Node | `nvm use` |
-| Instalar dependencias | `npm install` |
-| Tests | `npm test` |
-| Chequeo de tipos | `npm run typecheck` |
+| Instalar dependencias | `npm ci` |
+| Desarrollo | `npm run dev` (la API necesita `DATABASE_URL` y `JWT_SECRET`) |
+| Tests | `npm test` (los de `api/` necesitan `DATABASE_URL` de una base de PRUEBA) |
+| Lint | `npm run lint` |
+| Tipos | `npm run typecheck` |
+| Todo junto | `npm run check` |
+| Build del front | `npm run build` (solo en `web/`) |
+| Base con datos de demo | `npm run db:reset` (solo en `api/`) |
 
-Los comandos de desarrollo, lint y build todavía no están definidos; se agregan acá cuando existan.
+Las variables de entorno están documentadas en `api/.env.example`.
 
 ## Convenciones
-- TypeScript estricto (`"strict": true`): no usar `any`; usar tipos explícitos o `unknown`.
-- Nombres del dominio en español (`Feriante`, `Puesto`, `Producto`, `Pedido`).
-- Componentes React en PascalCase, un componente por archivo, componentes funcionales con hooks.
-- Estado global con Redux Toolkit (`createSlice`, `createAsyncThunk`); nada de Redux "a mano".
-- API REST: rutas en plural (`/api/productos`), errores con formato `{ "error": "mensaje" }` y el status HTTP correcto.
-- PostgreSQL: consultas parametrizadas siempre (nunca concatenar strings en SQL).
-- Configuración y secretos por variables de entorno, documentadas en `.env.example`.
-- Commits con Conventional Commits: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`.
-- Una rama por tarea y Pull Request a `main`.
+- TypeScript estricto: no usar `any`.
+- Nombres del dominio en español (`cooperativa`, `producto`, `pedido`, `estado`).
+- Commits con Conventional Commits; una rama por historia y Pull Request a `main` con el CI en verde.
+- API REST con rutas en plural. Errores con formato `{ "error": "mensaje" }` y el código HTTP correcto (400, 401, 403, 404, 409).
+- SQL siempre parametrizado. Cada cooperativa y cada comprador acceden solo a lo suyo: lo ajeno responde 404.
+- El contrato es `docs/openapi.yaml`: se cambia en el mismo PR que cambia el comportamiento.
+- Cada regla de negocio nueva lleva tests con casos borde.
 
 ## No hacer
 - No agregar dependencias nuevas sin avisar.
-- No leer ni modificar archivos `.env`.
+- No leer ni modificar archivos `.env`; no escribir secretos en el código ni en los commits.
 - No usar `any` ni desactivar el modo estricto de TypeScript.
 - No hacer `git push --force` ni reescribir el historial.
 - No borrar ni desactivar tests para que pasen.
