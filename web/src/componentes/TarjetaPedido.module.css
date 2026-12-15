@@ -1,4 +1,6 @@
 .tarjeta {
+  display: flex;
+  flex-direction: column;
   padding: 1rem;
   border: 1px solid var(--borde);
   border-radius: var(--radio);
@@ -32,4 +34,10 @@
 .total {
   font-weight: 700;
   margin: 0.5rem 0;
+}
+
+/* El botón de acción queda siempre al pie de la tarjeta, alineado entre tarjetas de la misma fila. */
+.tarjeta > button {
+  margin-top: auto;
+  align-self: flex-start;
 }
