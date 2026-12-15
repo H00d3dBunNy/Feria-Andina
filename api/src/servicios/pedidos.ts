@@ -1,7 +1,8 @@
 import type { Pool } from "../db/conexion";
 import { ErrorHttp } from "../errores";
 import { obtenerPedido, type FilaPedido } from "../repositorios/pedidos";
-import type { UsuarioSesion } from "../tipos";
+import { estadoPrevio } from "../dominio/estados";
+import type { Estado, UsuarioSesion } from "../tipos";
 import type { PedidoEntrada } from "../validaciones/pedidos";
 
 interface ProductoBloqueado {
@@ -67,4 +68,33 @@ export async function crearPedido(pool: Pool, comprador: UsuarioSesion, entrada:
   }
 
   return (await obtenerPedido(pool, comprador, pedidoId)) as FilaPedido;
+}
+
+/**
+ * Cambia el estado de un pedido de la cooperativa. El UPDATE exige el estado previo,
+ * así dos cambios simultáneos no pueden saltearse un paso.
+ */
+export async function cambiarEstado(
+  pool: Pool,
+  cooperativa: UsuarioSesion,
+  id: number,
+  nuevo: Estado,
+): Promise<FilaPedido> {
+  const previo = estadoPrevio(nuevo);
+  if (previo) {
+    const { rowCount } = await pool.query(
+      `UPDATE pedidos SET estado = $3, actualizado_en = now()
+        WHERE id = $1 AND cooperativa_id = $2 AND estado = $4`,
+      [id, cooperativa.cooperativaId, nuevo, previo],
+    );
+    if (rowCount === 1) {
+      return (await obtenerPedido(pool, cooperativa, id)) as FilaPedido;
+    }
+  }
+
+  const actual = await obtenerPedido(pool, cooperativa, id);
+  if (!actual) {
+    throw new ErrorHttp(404, "Pedido no encontrado");
+  }
+  throw new ErrorHttp(409, `No se puede pasar de ${actual.estado} a ${nuevo}`);
 }

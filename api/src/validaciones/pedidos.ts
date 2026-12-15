@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ESTADOS } from "../dominio/estados";
 
 const entero = z.number().int().positive();
 
@@ -16,3 +17,5 @@ export const esquemaPedido = z
   });
 
 export type PedidoEntrada = z.infer<typeof esquemaPedido>;
+
+export const esquemaCambioEstado = z.object({ estado: z.enum(ESTADOS) });
