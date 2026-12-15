@@ -1,0 +1,29 @@
+.selector {
+  max-width: 420px;
+  margin-bottom: 1rem;
+}
+
+.paginacion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.resumen {
+  position: sticky;
+  bottom: 64px;
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: var(--radio);
+  background: var(--texto);
+  color: #fff;
+}
+
+.resumen a {
+  color: var(--ocre);
+  font-weight: 700;
+}

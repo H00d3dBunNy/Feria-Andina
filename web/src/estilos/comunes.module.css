@@ -1,0 +1,107 @@
+.pagina {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem 1rem 6rem;
+}
+
+.boton {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: var(--radio);
+  background: var(--primario);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.boton:hover:not(:disabled) {
+  background: var(--primario-oscuro);
+}
+
+.boton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.secundario {
+  background: transparent;
+  color: var(--primario-oscuro);
+  border: 2px solid var(--primario);
+}
+
+.secundario:hover:not(:disabled) {
+  background: #f4e4dc;
+}
+
+.peligro {
+  background: var(--error);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.campo label {
+  font-weight: 600;
+}
+
+.campo input,
+.campo select {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  color: var(--texto);
+}
+
+.error {
+  padding: 0.75rem;
+  border-radius: var(--radio);
+  background: var(--error-fondo);
+  color: var(--error);
+  margin: 0 0 1rem;
+}
+
+.exito {
+  padding: 0.75rem;
+  border-radius: var(--radio);
+  background: var(--exito-fondo);
+  color: var(--verde);
+  margin: 0 0 1rem;
+}
+
+.vacio {
+  color: var(--texto-suave);
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.grilla {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 560px) {
+  .grilla {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 860px) {
+  .grilla {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
