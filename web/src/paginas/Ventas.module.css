@@ -1,10 +1,14 @@
+.contenedorTabla {
+  overflow-x: auto;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
 .tabla {
   width: 100%;
   border-collapse: collapse;
   background: var(--superficie);
   border-radius: var(--radio);
-  overflow: hidden;
-  box-shadow: var(--sombra);
 }
 
 .tabla th,
@@ -35,5 +39,14 @@
 @media (max-width: 520px) {
   .columnaGrafico {
     display: none;
+  }
+
+  .tabla {
+    font-size: 0.9rem;
+  }
+
+  .tabla th,
+  .tabla td {
+    padding: 0.5rem 0.4rem;
   }
 }
