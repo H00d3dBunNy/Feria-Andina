@@ -50,6 +50,7 @@ export function Ventas() {
 
       {filas.length > 0 && (
         <>
+          <div className={estilos.contenedorTabla}>
           <table className={estilos.tabla}>
             <caption className="visually-hidden">Ventas {agrupacion === "producto" ? "por producto" : "por mes"}</caption>
             <thead>
@@ -75,6 +76,7 @@ export function Ventas() {
               ))}
             </tbody>
           </table>
+          </div>
           <p className={estilos.totales}>
             Total: {totalUnidades} unidades · {formatearPesos(totalMonto)}
           </p>
