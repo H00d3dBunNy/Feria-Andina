@@ -1,0 +1,308 @@
+openapi: 3.0.3
+info:
+  title: Feria Andina API
+  version: 0.1.0
+  description: API del MVP de Feria Andina (cooperativas, productos y pedidos).
+servers:
+  - url: http://localhost:3000
+security:
+  - bearerAuth: []
+tags:
+  - { name: Sesiones }
+  - { name: Cooperativas }
+  - { name: Productos }
+  - { name: Pedidos }
+  - { name: Ventas }
+paths:
+  /api/sesiones:
+    post:
+      tags: [Sesiones]
+      summary: Iniciar sesión
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Credenciales' }
+      responses:
+        '200':
+          description: Sesión iniciada
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Sesion' }
+        '400': { $ref: '#/components/responses/Invalido' }
+        '401': { $ref: '#/components/responses/NoAutenticado' }
+  /api/cooperativas:
+    get:
+      tags: [Cooperativas]
+      summary: Listar cooperativas
+      responses:
+        '200':
+          description: Cooperativas
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Cooperativa' }
+        '401': { $ref: '#/components/responses/NoAutenticado' }
+  /api/productos:
+    get:
+      tags: [Productos]
+      summary: Listar los productos activos de una cooperativa (20 por página)
+      parameters:
+        - { name: cooperativaId, in: query, required: true, schema: { type: integer, minimum: 1 } }
+        - { name: pagina, in: query, required: false, schema: { type: integer, minimum: 1, default: 1 } }
+      responses:
+        '200':
+          description: Página de productos
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PaginaProductos' }
+        '400': { $ref: '#/components/responses/Invalido' }
+        '401': { $ref: '#/components/responses/NoAutenticado' }
+    post:
+      tags: [Productos]
+      summary: Crear un producto (rol cooperativa)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ProductoEntrada' }
+      responses:
+        '201':
+          description: Producto creado
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Producto' }
+        '400': { $ref: '#/components/responses/Invalido' }
+        '401': { $ref: '#/components/responses/NoAutenticado' }
+        '403': { $ref: '#/components/responses/Prohibido' }
+  /api/productos/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer, minimum: 1 } }
+    put:
+      tags: [Productos]
+      summary: Modificar un producto propio (rol cooperativa)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ProductoEntrada' }
+      responses:
+        '200':
+          description: Producto modificado
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Producto' }
+        '400': { $ref: '#/components/responses/Invalido' }
+        '401': { $ref: '#/components/responses/NoAutenticado' }
+        '403': { $ref: '#/components/responses/Prohibido' }
+        '404': { $ref: '#/components/responses/NoEncontrado' }
+    delete:
+      tags: [Productos]
+      summary: Dar de baja un producto propio (rol cooperativa)
+      responses:
+        '204': { description: Producto dado de baja }
+        '401': { $ref: '#/components/responses/NoAutenticado' }
+        '403': { $ref: '#/components/responses/Prohibido' }
+        '404': { $ref: '#/components/responses/NoEncontrado' }
+  /api/pedidos:
+    get:
+      tags: [Pedidos]
+      summary: Listar los pedidos propios (comprador) o los de la cooperativa
+      responses:
+        '200':
+          description: Pedidos
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Pedido' }
+        '401': { $ref: '#/components/responses/NoAutenticado' }
+    post:
+      tags: [Pedidos]
+      summary: Crear un pedido (rol comprador); descuenta el stock
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PedidoEntrada' }
+      responses:
+        '201':
+          description: Pedido creado
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Pedido' }
+        '400': { $ref: '#/components/responses/Invalido' }
+        '401': { $ref: '#/components/responses/NoAutenticado' }
+        '403': { $ref: '#/components/responses/Prohibido' }
+        '404': { $ref: '#/components/responses/NoEncontrado' }
+        '409': { $ref: '#/components/responses/Conflicto' }
+  /api/pedidos/{id}:
+    get:
+      tags: [Pedidos]
+      summary: Consultar un pedido propio
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer, minimum: 1 } }
+      responses:
+        '200':
+          description: Pedido
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Pedido' }
+        '401': { $ref: '#/components/responses/NoAutenticado' }
+        '404': { $ref: '#/components/responses/NoEncontrado' }
+  /api/pedidos/{id}/estado:
+    patch:
+      tags: [Pedidos]
+      summary: Cambiar el estado de un pedido de la cooperativa
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer, minimum: 1 } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [estado]
+              properties:
+                estado: { $ref: '#/components/schemas/Estado' }
+      responses:
+        '200':
+          description: Pedido actualizado
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Pedido' }
+        '400': { $ref: '#/components/responses/Invalido' }
+        '401': { $ref: '#/components/responses/NoAutenticado' }
+        '403': { $ref: '#/components/responses/Prohibido' }
+        '404': { $ref: '#/components/responses/NoEncontrado' }
+        '409': { $ref: '#/components/responses/Conflicto' }
+  /api/ventas:
+    get:
+      tags: [Ventas]
+      summary: Panel de ventas de la cooperativa (rol cooperativa)
+      parameters:
+        - name: agrupar
+          in: query
+          required: true
+          schema: { type: string, enum: [producto, mes] }
+      responses:
+        '200':
+          description: Ventas agrupadas
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Venta' }
+        '400': { $ref: '#/components/responses/Invalido' }
+        '401': { $ref: '#/components/responses/NoAutenticado' }
+        '403': { $ref: '#/components/responses/Prohibido' }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+  responses:
+    Invalido:
+      description: Datos inválidos
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    NoAutenticado:
+      description: Falta la sesión o las credenciales son incorrectas
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    Prohibido:
+      description: El rol no tiene permiso
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    NoEncontrado:
+      description: No existe o pertenece a otra cooperativa o comprador
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    Conflicto:
+      description: Stock insuficiente o transición de estado no permitida
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string }
+    Estado:
+      type: string
+      enum: [recibido, preparado, entregado]
+    Credenciales:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string }
+    Sesion:
+      type: object
+      required: [token, rol, cooperativaId]
+      properties:
+        token: { type: string }
+        rol: { type: string, enum: [cooperativa, comprador] }
+        cooperativaId: { type: integer, nullable: true }
+        email: { type: string }
+    Cooperativa:
+      type: object
+      properties:
+        id: { type: integer }
+        nombre: { type: string }
+    ProductoEntrada:
+      type: object
+      required: [nombre, precio, stock]
+      properties:
+        nombre: { type: string, minLength: 1, maxLength: 120 }
+        precio: { type: number, minimum: 0 }
+        stock: { type: integer, minimum: 0 }
+    Producto:
+      allOf:
+        - $ref: '#/components/schemas/ProductoEntrada'
+        - type: object
+          properties:
+            id: { type: integer }
+            cooperativaId: { type: integer }
+    PaginaProductos:
+      type: object
+      properties:
+        pagina: { type: integer }
+        porPagina: { type: integer }
+        total: { type: integer }
+        productos:
+          type: array
+          items: { $ref: '#/components/schemas/Producto' }
+    PedidoEntrada:
+      type: object
+      required: [cooperativaId, items]
+      properties:
+        cooperativaId: { type: integer, minimum: 1 }
+        items:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [productoId, cantidad]
+            properties:
+              productoId: { type: integer, minimum: 1 }
+              cantidad: { type: integer, minimum: 1 }
+    Pedido:
+      type: object
+      properties:
+        id: { type: integer }
+        cooperativaId: { type: integer }
+        compradorId: { type: integer }
+        estado: { $ref: '#/components/schemas/Estado' }
+        total: { type: number }
+        creadoEn: { type: string, format: date-time }
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              productoId: { type: integer }
+              nombre: { type: string }
+              cantidad: { type: integer }
+              precioUnitario: { type: number }
+    Venta:
+      type: object
+      properties:
+        clave: { type: string, description: 'Nombre del producto o mes (AAAA-MM)' }
+        unidades: { type: integer }
+        monto: { type: number }
