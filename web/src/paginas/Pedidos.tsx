@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { Estado } from "../api/tipos";
 import { TarjetaPedido } from "../componentes/TarjetaPedido";
 import comunes from "../estilos/comunes.module.css";
-import { ESTADOS, ETIQUETA } from "../pedidos/estados";
+import { ESTADOS, ETIQUETA, siguienteEstado } from "../pedidos/estados";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { cambiarEstadoPedido, cargarPedidos } from "../store/pedidosSlice";
 import estilos from "./Pedidos.module.css";
@@ -59,7 +59,7 @@ export function Pedidos() {
             onAvanzar={
               esCooperativa
                 ? (elegido) => {
-                    const siguiente = ESTADOS[ESTADOS.indexOf(elegido.estado) + 1];
+                    const siguiente = siguienteEstado(elegido.estado);
                     if (siguiente) void dispatch(cambiarEstadoPedido({ id: elegido.id, estado: siguiente }));
                   }
                 : undefined
