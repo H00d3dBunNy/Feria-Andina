@@ -20,7 +20,9 @@ Con un solo integrante, cada rol tiene el mismo dueño. La separación se respet
 | 8 | Como equipo, queremos un pipeline que corra lint y tests en cada PR, para no romper `main` | S | Alex | 2 |
 | 9 | Como persona nueva en el proyecto, quiero un README que funcione en una carpeta limpia | S | Alex | 2 |
 
-Los enlaces a los issues se agregan cuando se cree el tablero en GitHub (las historias están numeradas igual).
+Tablero: https://github.com/users/H00d3dBunNy/projects/1
+
+Las historias 1 a 9 son los issues [#3](https://github.com/H00d3dBunNy/Feria-Andina/issues/3) a [#11](https://github.com/H00d3dBunNy/Feria-Andina/issues/11) (la historia N es el issue N+2). Todas están cerradas.
 
 ## Criterios de aceptación
 1. Con credenciales válidas devuelve un token y el rol; con inválidas, 401. Un comprador no puede crear productos (403).

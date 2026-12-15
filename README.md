@@ -15,7 +15,7 @@ Cada cooperativa y cada comprador ven y modifican solo lo suyo.
 - **Calidad:** Vitest, Testing Library, Supertest, ESLint y GitHub Actions.
 
 ## Requisitos
-- [nvm](https://github.com/nvm-sh/nvm) con Node.js 22 (el repo trae `web/.nvmrc`).
+- [nvm](https://github.com/nvm-sh/nvm) con Node.js 22 (el repo trae `web/.nvmrc`; las instrucciones de abajo usan `nvm use 22`).
 - [Docker](https://docs.docker.com/get-docker/) para PostgreSQL (o un PostgreSQL 16 propio).
 
 ## Puesta en marcha
@@ -23,7 +23,7 @@ Cada cooperativa y cada comprador ven y modifican solo lo suyo.
 ```bash
 git clone https://github.com/H00d3dBunNy/Feria-Andina.git
 cd Feria-Andina
-nvm install && nvm use          # Node 22 según web/.nvmrc
+nvm install 22 && nvm use 22    # Node 22 (el mismo que usa web/.nvmrc)
 
 # 1. Bases de datos (una para desarrollo y otra para los tests)
 docker run -d --name feria-pg -e POSTGRES_USER=feria -e POSTGRES_PASSWORD=feria \

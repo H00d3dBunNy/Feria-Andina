@@ -18,6 +18,7 @@ Semáforo: 🟢 aceptado tal cual · 🟡 aceptado con cambios · 🔴 rechazado
 | 11 | `formatearMes` | Asumía clave `AAAA-MM` | 🟡 | Un test dio `RangeError`; ahora devuelve el texto si el formato es inválido |
 | 12 | Comparar Codex y Claude Code (M1) | Repetir en clon limpio | 🟡 | La primera corrida de Codex no era independiente (veía la solución); se rehízo. Ver `docs/comparativa-m1.md` |
 | 13 | Historial de Git | Reconstruir `main` en commits chicos | 🟡 | Aprobado por la persona; el force push lo hizo ella a mano |
+| 14 | README | Pasos de instalación | 🟡 | Ejecutados literalmente en un clon limpio con `postgres:16`: `nvm install` en la raíz fallaba (el `.nvmrc` está en `web/`); se cambió a `nvm install 22` |
 
 ## Errores típicos de la IA que vimos
 1. Tests que pasan aunque falte la protección (decisión 2).
