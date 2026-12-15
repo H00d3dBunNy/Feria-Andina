@@ -8,7 +8,7 @@ function requerida(nombre: string): string {
 
 export function leerConfig() {
   return {
-    puerto: Number(process.env.PORT ?? 3000),
+    puerto: Number(process.env.PORT) || 3000,
     urlBase: requerida("DATABASE_URL"),
     secretoJwt: requerida("JWT_SECRET"),
   };
