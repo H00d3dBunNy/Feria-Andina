@@ -7,6 +7,7 @@ import { rutasCooperativas } from "./rutas/cooperativas";
 import { rutasPedidos } from "./rutas/pedidos";
 import { rutasProductos } from "./rutas/productos";
 import { rutasSesiones } from "./rutas/sesiones";
+import { rutasVentas } from "./rutas/ventas";
 
 export interface Contexto {
   pool: Pool;
@@ -28,6 +29,8 @@ export function crearApp(contexto: Contexto) {
   app.use("/api/productos", autenticar(contexto.config.secretoJwt), rutasProductos(contexto));
 
   app.use("/api/pedidos", autenticar(contexto.config.secretoJwt), rutasPedidos(contexto));
+
+  app.use("/api/ventas", autenticar(contexto.config.secretoJwt), rutasVentas(contexto));
 
   app.use((_req, res) => {
     res.status(404).json({ error: "Ruta no encontrada" });
