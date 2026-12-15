@@ -1,0 +1,17 @@
+.formulario {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+}
+
+.acciones {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.acciones button {
+  flex: 1;
+}

@@ -1,0 +1,35 @@
+.tarjeta {
+  padding: 1rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  box-shadow: var(--sombra);
+}
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.encabezado h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.fecha {
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+.items {
+  margin: 0.5rem 0;
+  padding-left: 1.1rem;
+}
+
+.total {
+  font-weight: 700;
+  margin: 0.5rem 0;
+}
