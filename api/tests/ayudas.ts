@@ -53,3 +53,19 @@ export async function crearUsuario(datos: {
   const sesion: UsuarioSesion = { id: rows[0]?.id as number, rol: datos.rol, cooperativaId: datos.cooperativaId ?? null };
   return { ...sesion, email: datos.email, token: firmarToken(sesion, SECRETO) };
 }
+
+export async function crearProducto(
+  cooperativaId: number,
+  datos: { nombre?: string; precio?: number; stock?: number; activo?: boolean } = {},
+): Promise<number> {
+  const { rows } = await obtenerPool().query<{ id: number }>(
+    "INSERT INTO productos (cooperativa_id, nombre, precio, stock, activo) VALUES ($1, $2, $3, $4, $5) RETURNING id",
+    [cooperativaId, datos.nombre ?? "Producto", datos.precio ?? 100, datos.stock ?? 10, datos.activo ?? true],
+  );
+  return rows[0]?.id as number;
+}
+
+export async function stockDe(productoId: number): Promise<number> {
+  const { rows } = await obtenerPool().query<{ stock: number }>("SELECT stock FROM productos WHERE id = $1", [productoId]);
+  return rows[0]?.stock as number;
+}
