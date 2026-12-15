@@ -12,3 +12,5 @@ declare module "express-serve-static-core" {
     usuario?: UsuarioSesion;
   }
 }
+
+export type Estado = "recibido" | "preparado" | "entregado";
