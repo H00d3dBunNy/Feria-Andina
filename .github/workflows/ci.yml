@@ -4,8 +4,9 @@ on:
   pull_request:
     branches: [main]
   push:
-    # Ramas de demostración del pipeline (una con un test roto a propósito).
-    branches: ["demo/**"]
+    # main: queda registrado el último CI de la rama principal.
+    # demo/**: ramas de demostración del pipeline (una con un test roto a propósito).
+    branches: [main, "demo/**"]
   workflow_dispatch:
 
 permissions:
