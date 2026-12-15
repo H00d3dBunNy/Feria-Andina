@@ -8,12 +8,28 @@ servers:
 security:
   - bearerAuth: []
 tags:
+  - { name: Salud }
   - { name: Sesiones }
   - { name: Cooperativas }
   - { name: Productos }
   - { name: Pedidos }
   - { name: Ventas }
 paths:
+  /api/salud:
+    get:
+      tags: [Salud]
+      summary: Comprobar que la API responde
+      security: []
+      responses:
+        '200':
+          description: La API está en funcionamiento
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [estado]
+                properties:
+                  estado: { type: string, example: ok }
   /api/sesiones:
     post:
       tags: [Sesiones]
