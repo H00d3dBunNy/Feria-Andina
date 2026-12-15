@@ -1,0 +1,39 @@
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--superficie);
+  border-radius: var(--radio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+
+.tabla th,
+.tabla td {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--borde);
+}
+
+.tabla td:nth-child(2),
+.tabla td:nth-child(3) {
+  white-space: nowrap;
+}
+
+.barra {
+  display: block;
+  height: 10px;
+  min-width: 2px;
+  border-radius: 5px;
+  background: var(--verde);
+}
+
+.totales {
+  margin-top: 1rem;
+  font-weight: 700;
+}
+
+@media (max-width: 520px) {
+  .columnaGrafico {
+    display: none;
+  }
+}
