@@ -3,10 +3,10 @@ import type { Contexto } from "../app";
 import { ErrorHttp, envolver } from "../errores";
 import { exigirRol } from "../middlewares/autenticacion";
 import { listarPedidos, obtenerPedido } from "../repositorios/pedidos";
-import { crearPedido } from "../servicios/pedidos";
+import { cambiarEstado, crearPedido } from "../servicios/pedidos";
 import type { UsuarioSesion } from "../tipos";
 import { esquemaId, leer } from "../validaciones/comunes";
-import { esquemaPedido } from "../validaciones/pedidos";
+import { esquemaCambioEstado, esquemaPedido } from "../validaciones/pedidos";
 
 export function rutasPedidos({ pool }: Contexto): Router {
   const router = Router();
@@ -36,6 +36,16 @@ export function rutasPedidos({ pool }: Contexto): Router {
         throw new ErrorHttp(404, "Pedido no encontrado");
       }
       res.json(pedido);
+    }),
+  );
+
+  router.patch(
+    "/:id/estado",
+    exigirRol("cooperativa"),
+    envolver(async (req, res) => {
+      const { id } = leer(esquemaId, req.params);
+      const { estado } = leer(esquemaCambioEstado, req.body);
+      res.json(await cambiarEstado(pool, req.usuario as UsuarioSesion, id, estado));
     }),
   );
 
